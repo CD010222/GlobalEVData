@@ -1,9 +1,12 @@
 ---
-title: Publications
+title: Papers
 date: 2025-2-25
 type: publications
+next:
+  text: Reports
+  link: /reports
 ---
-# Publications
+# Papers
 
 1. Xiong Yang, Zhenhan Peng, Chengxiang Zhuge*, Justin Hayse Chiwing G. Tang, Ruichen Ma, Binru Wei, and Wenzhong Shi*. A spatial planning perspective on the global deployment of public electric vehicle charging stations. Cell Reports Sustainability, 2026, 100786, https://doi.org/10.1016/j.crsus.2026.100786.
 2. Justin Hayse Chiwing G. Tang, Yuan Li, Enyuan Cao, Xiong Yang, Ding Chen, Ruichen Ma, Zhenhan Peng, Binru Wei, Chengxiang Zhuge,

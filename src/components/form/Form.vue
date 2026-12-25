@@ -2,7 +2,7 @@
 
     <UserInfoForm :form-config="UserInfoConfig" v-model="userForm" ref="userInfoForm" />
 
-    <DatabaseForm :form-config="DataQueryConfig" v-model="queryForm" ref="databaseForm" :externalData="externalData">
+    <DatabaseForm :form-config="DataQueryConfig" v-model="queryForm" ref="databaseForm">
       <template #actions>
         <el-button type="primary" @click="generatePreview" :disabled="!hasSelectedDatabase">
           Print Prewiew
@@ -43,10 +43,9 @@ import DatabaseForm from './DatabaseForm.vue'
 import ReportPreview from './preview/Preview.vue'
 
 /* 表单配置文件 */
-import UserInfoConfig from './formConfig/userInfo.js'
+import UserInfoConfig from './formConfig/UserInfo.js'
 import DataQueryConfig from './formConfig/DataQuery.js'
 import { extractFormRef } from './formConfig/helper.js' // 提取表单配置为ref
-import { regionOptions, availableYears, availableYearsForAAM, availableYearsForEVCReviewData, regionOptions2, chargingStationOptions, regionOptionsWithoutUSA, chinaEBusTypes, chinaEBusCities } from './formConfig/data.js'
 
 const userForm = extractFormRef(UserInfoConfig)
 
@@ -56,18 +55,6 @@ const showPreview = ref(false)
 
 const userInfoForm = ref()
 const databaseForm = ref()
-
-const externalData = {
-  regionOptions,
-  availableYears,
-  availableYearsForAAM,
-  availableYearsForEVCReviewData,
-  regionOptions2,
-  chargingStationOptions,
-  regionOptionsWithoutUSA,
-  chinaEBusTypes,
-  chinaEBusCities
-}
 
 // 计算是否有选中的数据库
 const hasSelectedDatabase = computed(() => {

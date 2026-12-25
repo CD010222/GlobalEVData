@@ -56,10 +56,14 @@ const hasSelectedDatabases = computed(() => {
 // 方法：获取排序后的字段列表
 const sortedFields = (dbKey) => {
   const fields = props.dataConfig.databases[dbKey]?.fields || []
+  if (dbKey === 'charging_stations') {
+    return fields.filter(field => !field.visible || field.visible(props.queryParams[dbKey]))
+  }
   return [...fields].sort((a, b) => a.label.localeCompare(b.label))
 }
 
 const formatFieldValue = (field, value) => {
+  if (field.format) return field.format(value)
   if (!value || (Array.isArray(value) && value.length === 0)) {
     return 'all'
   }
@@ -96,5 +100,6 @@ const formatFieldValue = (field, value) => {
 
 :deep(.el-descriptions__content) {
   color: var(--el-text-color-primary);
+  white-space: pre-line;
 }
 </style>

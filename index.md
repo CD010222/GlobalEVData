@@ -22,12 +22,12 @@ features:
 
   - title: "Project"
     details: A set of featured project that use the EV datasets as Key inputs
-    link: /project
+    link: /project/
     icon: 📁
 
   - title: "Data"
     details: "We collect global EV policy, market, and charging facility data from various data sources and share the EV datasets upon request."
-    link: /datasets
+    link: /datasets/
     icon: 🔄
 
   - title: "Publications"

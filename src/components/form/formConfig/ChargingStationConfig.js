@@ -1,143 +1,111 @@
-// 充电桩数据专用配置
-export const chargingStationOptions = [
-  { 
-    value: 'U.S.', 
-    label: 'U.S. EVCS Data(2014-2024)'
-  },
-  { 
-    value: 'China', 
-    label: 'China EVCS Data(2015-2025)'
-  },
-  { 
-    value: 'other', 
-    label: 'Other Regions'
-  }
+import { availableYears } from './data.js'
+
+const stationTypes = [
+  { value: 'U.S.', label: 'U.S. EVCS Data (2014–2024)' },
+  { value: 'China', label: 'China EVCS Data (2015–2025)' },
+  { value: 'Global', label: 'Global', separateRow: true }
 ]
 
-// 不包含美国的地区选项
-export const regionOptionsWithoutUSA = [
-  {
-    value: 'Europe',
-    label: 'Europe',
-    children: [
-      { value: 'Austria', label: 'Austria' },
-      { value: 'Belgium', label: 'Belgium' },
-      { value: 'Bulgaria', label: 'Bulgaria' },
-      { value: 'Switzerland', label: 'Switzerland' },
-      { value: 'Czech Republic', label: 'Czech Republic' },
-      { value: 'Germany', label: 'Germany' },
-      { value: 'Denmark', label: 'Denmark' },
-      { value: 'Estonia', label: 'Estonia' },
-      { value: 'Greece', label: 'Greece' },
-      { value: 'Spain', label: 'Spain' },
-      { value: 'Finland', label: 'Finland' },
-      { value: 'France', label: 'France' },
-      { value: 'Croatia', label: 'Croatia' },
-      { value: 'Hungary', label: 'Hungary' },
-      { value: 'Ireland', label: 'Ireland' },
-      { value: 'Italy', label: 'Italy' },
-      { value: 'Lithuania', label: 'Lithuania' },
-      { value: 'Luxembourg', label: 'Luxembourg' },
-      { value: 'Latvia', label: 'Latvia' },
-      { value: 'Moldova', label: 'Moldova' },
-      { value: 'Malta', label: 'Malta' },
-      { value: 'Netherlands', label: 'Netherlands' },
-      { value: 'Norway', label: 'Norway' },
-      { value: 'Poland', label: 'Poland' },
-      { value: 'Portugal', label: 'Portugal' },
-      { value: 'Romania', label: 'Romania' },
-      { value: 'Sweden', label: 'Sweden' },
-      { value: 'Slovenia', label: 'Slovenia' },
-      { value: 'Slovakia', label: 'Slovakia' },
-      { value: 'Ukraine', label: 'Ukraine' },
-      { value: 'Liechtenstein', label: 'Liechtenstein' },
-      { value: 'United Kingdom', label: 'United Kingdom' },
-      { value: 'Iceland', label: 'Iceland' },
-      { value: 'Cyprus', label: 'Cyprus' },
-    ]
-  },
-  {
-    value: 'other',
-    label: 'Other',
-    children: [
-      { value: 'Japan', label: 'Japan' },
-      { value: 'korea', label: 'Korea' },
-      { value: 'Australia', label: 'Australia' },
-      { value: 'Newzealand', label: 'New Zealand' },
-      { value: 'Thailand', label: 'Thailand' },
-      { value: 'Singapore', label: 'Singapore' },
-      { value: 'Malaysia', label: 'Malaysia' },
-      { value: 'Colombia', label: 'Colombia' },
-      { value: 'Peru', label: 'Peru' },
-      { value: 'Brazil', label: 'Brazil' }
-    ]
+function studyArea(code, label, places) {
+  return {
+    value: code,
+    label,
+    children: places.map(place => ({ value: place, label: place }))
   }
+}
+
+const china = studyArea('CN', 'China', [
+  'Chinese mainland', 'Hong Kong (China)', 'Macao (China)', 'Taiwan (China)'
+])
+const usa = studyArea('US', 'the U.S.', ['United States'])
+const europe = [
+  'Austria', 'Belgium', 'Bulgaria', 'Croatia', 'Cyprus', 'Czech Republic', 'Denmark',
+  'Estonia', 'Finland', 'France', 'Germany', 'Greece', 'Hungary', 'Iceland', 'Ireland',
+  'Italy', 'Latvia', 'Liechtenstein', 'Lithuania', 'Luxembourg', 'Malta', 'Netherlands',
+  'Norway', 'Poland', 'Portugal', 'Romania', 'Slovakia', 'Slovenia', 'Spain', 'Sweden',
+  'Switzerland', 'United Kingdom'
 ]
 
-// 为充电站点创建专用配置函数
+// Historical coverage follows data/eu_count.csv (2022) and the 2024 European station points.
+const regionsByYear = {
+  '2022': [china, usa, studyArea('EU', 'Europe', [
+    ...europe, 'Albania', 'Belarus', 'Bosnia and Herzegovina', 'Moldova',
+    'Monaco', 'Montenegro', 'North Macedonia', 'Ukraine'
+  ].sort())],
+  '2024': [china, usa, studyArea('EU', 'Europe', [...europe, 'Monaco', 'Turkey'].sort())],
+  '2025': [
+    china,
+    usa,
+    studyArea('EU', 'Europe', europe),
+    studyArea('AS', 'Selected ASEAN', [
+      'Brunei', 'Cambodia', 'Indonesia', 'Laos', 'Malaysia', 'Philippines',
+      'Singapore', 'Thailand', 'Vietnam'
+    ]),
+    studyArea('OD', 'Other Developed Economies', [
+      'Canada', 'Japan', 'South Korea', 'New Zealand', 'Australia'
+    ]),
+    studyArea('GS', 'Selected Global South Countries', ['Brazil', 'Mexico', 'South Africa'])
+  ]
+}
+
+const hasGlobal = data => data.stationType.includes('Global')
+const required = message => ({ required: true, type: 'array', min: 1, message, trigger: 'change' })
+
+function regionField(year) {
+  const options = regionsByYear[year]
+  const allValues = options.flatMap(area => area.children.map(place => place.value))
+  return {
+    type: 'cascader',
+    model: `regions${year}`,
+    label: `${year} Regions`,
+    visible: data => hasGlobal(data) && data.years.includes(year),
+    options,
+    allValues,
+    props: {
+      props: { emitPath: false },
+      filterable: true,
+      clearable: true,
+      collapseTags: true,
+      collapseTagsTooltip: true,
+      showAllLevels: false,
+      popperClass: 'evcs-region-picker'
+    },
+    placeholder: 'Select countries or regions',
+    rules: required(`Please select at least one region for ${year}`),
+    format: values => {
+      if (values.length === allValues.length) return `All ${allValues.length} countries or regions`
+      return options.flatMap(area => {
+        const selected = area.children.filter(place => values.includes(place.value))
+        if (!selected.length) return []
+        return [`${area.label} (${area.value}) — ${selected.map(place => place.label).join(', ')}`]
+      }).join('\n')
+    }
+  }
+}
+
 export function createChargingStationConfig(label) {
   return {
     label,
     fields: [
       {
-        type: "checkbox-group",
-        model: "stationType",
-        label: "Region Selection",
-        optionsRef: "chargingStationOptions",
-        rules: { required: true, message: "Please select at least one region", trigger: "change" }
+        type: 'checkbox-group',
+        model: 'stationType',
+        label: 'Region Selection',
+        options: stationTypes,
+        rules: required('Please select at least one dataset'),
+        format: values => stationTypes.filter(option => values.includes(option.value))
+          .map(option => option.label).join(', ')
       },
       {
-        type: "cascader",
-        model: "otherRegions",
-        label: "Region",
-        optionsRef: "regionOptionsWithoutUSA",
-        props: {
-          multiple: true,
-          collapseTags: true,
-          collapseTagsTooltip: true,
-          clearable: true
-        },
-        style: { width: "100%" },
-        placeholder: "Please select regions",
-        rules: {
-          validator: (rule, value, callback) => {
-            // 如果用户选择了'other'，则需要验证其他地区
-            const formData = rule.field.split('.').slice(0, -1).join('.')
-            const formInstance = rule.form
-            if (formInstance && formInstance[formData] && 
-                formInstance[formData].stationType && 
-                formInstance[formData].stationType.includes('other') && 
-                (!value || value.length === 0)) {
-              callback(new Error('Please select regions'))
-            } else {
-              callback()
-            }
-          },
-          trigger: "change"
-        }
+        type: 'checkbox-group',
+        model: 'years',
+        label: 'Years',
+        visible: hasGlobal,
+        options: availableYears,
+        rules: required('Please select at least one year'),
+        format: years => [...years].sort().join(', ')
       },
-      {
-        type: "checkbox-group",
-        model: "years",
-        label: "Years",
-        optionsRef: "availableYears",
-        rules: {
-          validator: (rule, value, callback) => {
-            // 如果用户选择了'other'，则需要验证年份
-            const formData = rule.field.split('.').slice(0, -1).join('.')
-            const formInstance = rule.form
-            if (formInstance && formInstance[formData] && 
-                formInstance[formData].stationType && 
-                formInstance[formData].stationType.includes('other') && 
-                (!value || value.length === 0)) {
-              callback(new Error('Please select at least one year'))
-            } else {
-              callback()
-            }
-          },
-          trigger: "change"
-        }
-      }
+      ...availableYears.map(regionField)
     ]
   }
 }

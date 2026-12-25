@@ -7,7 +7,8 @@
   >
     <!-- <h3 class="form-section-title" v-if="title">{{ title }}</h3> -->
 
-    <div v-for="(databaseConfig, dbKey) in databases" :key="dbKey" class="database-card">
+    <div v-for="(databaseConfig, dbKey) in databases" :key="dbKey" class="database-card"
+         :class="{ 'charging-stations': dbKey === 'charging_stations' }">
       <el-form-item :prop="`${dbKey}.selected`" label="Database">
         <el-checkbox 
           v-model="formData[dbKey].selected" 
@@ -18,11 +19,8 @@
 
       <div v-if="formData[dbKey].selected" class="database-details">
         <template v-for="field in databaseConfig.fields" :key="field.model">
-          <!-- 条件显示逻辑：只有当选择了'other'选项时才显示otherRegions和years字段 -->
-          <el-form-item 
-            v-if="!(dbKey === 'charging_stations' && 
-                   (field.model === 'otherRegions' || field.model === 'years') && 
-                   (!formData[dbKey].stationType || !formData[dbKey].stationType.includes('other')))" 
+          <el-form-item
+            v-if="!field.visible || field.visible(formData[dbKey])"
             :label="field.label" 
             :prop="`${dbKey}.${field.model}`"
           >
@@ -30,7 +28,8 @@
             <el-cascader
               v-if="field.type === 'cascader'"
               v-model="formData[dbKey][field.model]"
-              :options="getOptions(field.optionsRef)"
+              :options="field.options || getOptions(field.optionsRef)"
+              :class="{ 'year-regions': field.allValues }"
               v-bind="field.props || {}"
               :style="field.style || {}"
               :placeholder="field.placeholder"
@@ -41,15 +40,25 @@
             <el-checkbox-group
               v-else-if="field.type === 'checkbox-group'"
               v-model="formData[dbKey][field.model]"
+              @change="clearHiddenFields(dbKey)"
             >
               <el-checkbox 
-                v-for="option in getOptions(field.optionsRef)" 
+                v-for="option in field.options || getOptions(field.optionsRef)"
                 :key="typeof option === 'object' ? option.value : option" 
-                :label="typeof option === 'object' ? option.value : option"
+                :value="typeof option === 'object' ? option.value : option"
+                :class="{ 'separate-row': option.separateRow }"
               >
                 {{ typeof option === 'object' ? option.label : option }}
               </el-checkbox>
             </el-checkbox-group>
+            <el-checkbox
+              v-if="field.allValues"
+              class="select-all"
+              :aria-label="`Select all ${field.label}`"
+              :model-value="formData[dbKey][field.model].length === field.allValues.length"
+              :indeterminate="formData[dbKey][field.model].length > 0 && formData[dbKey][field.model].length < field.allValues.length"
+              @change="checked => formData[dbKey][field.model] = checked ? [...field.allValues] : []"
+            >Select all</el-checkbox>
           </el-form-item>
         </template>
       </div>
@@ -65,7 +74,6 @@
 <script setup>
 import { reactive, ref, computed, watch } from 'vue'
 import { regionOptions, availableYears, availableYearsForAAM, availableYearsForEVCReviewData, regionOptions2, chinaEBusTypes, chinaEBusCities } from './formConfig/data.js'
-import { chargingStationOptions, regionOptionsWithoutUSA } from './formConfig/ChargingStationConfig.js'
 
 const props = defineProps({
   formConfig: {
@@ -85,8 +93,6 @@ const props = defineProps({
       availableYearsForAAM,
       availableYearsForEVCReviewData,
       regionOptions2,
-      chargingStationOptions,
-      regionOptionsWithoutUSA,
       chinaEBusTypes,
       chinaEBusCities
     })
@@ -133,13 +139,7 @@ const formRules = computed(() => {
     dbConfig.fields.forEach(field => {
       if (field.rules) {
         const fullPath = `${dbKey}.${field.model}`
-        rules[fullPath] = [
-          {
-            required: field.rules.required,
-            message: field.rules.message,
-            trigger: field.rules.trigger
-          }
-        ]
+        rules[fullPath] = [field.rules]
       }
     })
   })
@@ -150,6 +150,15 @@ const formRules = computed(() => {
 // 获取选项数据
 const getOptions = (refName) => {
   return props.externalData[refName] || []
+}
+
+const clearHiddenFields = (dbKey) => {
+  const data = formData[dbKey]
+  for (const field of databases[dbKey].fields) {
+    if (field.visible && !field.visible(data)) {
+      data[field.model] = []
+    }
+  }
 }
 
 // 处理数据库选择变化
@@ -200,5 +209,69 @@ defineExpose({
 
 .database-details {
   border-left: 2px solid var(--vp-c-brand-3);
+}
+
+.charging-stations .el-checkbox-group {
+  display: flex;
+  flex-wrap: wrap;
+  width: 100%;
+  column-gap: 22px;
+}
+
+.charging-stations .el-checkbox {
+  margin-right: 0;
+}
+
+.separate-row {
+  flex-basis: 100%;
+}
+
+.year-regions {
+  flex: 1 1 220px;
+  min-width: 0;
+}
+
+.select-all {
+  margin-left: 12px;
+}
+
+@media (max-width: 640px) {
+  .charging-stations :deep(.el-form-item) {
+    display: block;
+  }
+
+  .charging-stations :deep(.el-form-item__label) {
+    width: auto !important;
+    justify-content: flex-start;
+  }
+
+  .charging-stations .database-details {
+    padding-left: 12px;
+  }
+
+  .year-regions {
+    flex-basis: 100%;
+  }
+
+  .select-all {
+    margin-left: 0;
+  }
+
+  :global(.evcs-region-picker .el-cascader-menu) {
+    min-width: 0;
+    width: calc(50vw - 16px);
+  }
+
+  :global(.evcs-region-picker .el-cascader-node) {
+    height: auto;
+    min-height: 40px;
+    padding: 6px 8px;
+    line-height: 1.35;
+  }
+
+  :global(.evcs-region-picker .el-cascader-node__label) {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
 }
 </style>

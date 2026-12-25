@@ -4,10 +4,16 @@ export const themeConfig = {
         { text: 'Home', link: '/' },
         // { text: 'About', link: '/about' },
         // { text: 'Map', link: '/map' },
-        { text: 'Project', link: '/project' },
-        { text: 'Data', link: '/datasets' },
-        { text: 'Publications', link: '/publications' },
-        { text: 'News', link: '/News' },
+        { text: 'Project', link: '/project/' },
+        { text: 'Data', link: '/datasets/' },
+        {
+            text: 'Publications',
+            items: [
+                { text: 'Papers', link: '/publications' },
+                { text: 'Reports', link: '/reports' },
+            ],
+        },
+        { text: 'News', link: '/News/' },
         { text: 'Team', link: '/team' },
         {
             text: 'About',
@@ -41,6 +47,7 @@ sidebar: {
               text: 'EV Charger Data',
               collapsed: false,
               items: [
+                { text: '2025 EVCS Data', link: '/datasets/ev-charger/2025' },
                 { text: '2024 EVCS Data', link: '/datasets/ev-charger/2024' },
                 { text: '2022 EVCS Data', link: '/datasets/ev-charger/2022' },
                 { text: 'CHN EVCS Data(2015-2025)', link: '/datasets/ev-charger/China-2015-2025' },

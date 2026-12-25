@@ -4,25 +4,28 @@
     <div class="projects-grid">
       <el-card
         v-for="(project, index) in paginatedImageProjects"
-        :key="'image-' + index"
+        :key="project.link"
         class="project-card"
         shadow="hover"
         :class="{ 'animate-in': isVisible[index] }"
         ref="imageCardRefs"
         @mousemove="handleMouseMove"
         @mouseleave="handleMouseLeave"
-        @click="goToLink(project.link)"
       >
         <div class="project-image-container">
-          <el-image
-            :src="project.image"
-            fit="contain"
+          <img
+            v-for="image in project.images"
+            :key="image"
+            :src="image"
+            alt=""
             class="project-image"
-            lazy
+            loading="lazy"
           />
         </div>
         <div class="project-content">
-          <h3 class="project-title">{{ project.title }}</h3>
+          <h3 class="project-title">
+            <a :href="project.link" target="_blank" rel="noopener">{{ project.title }}</a>
+          </h3>
         </div>
       </el-card>
     </div>
@@ -32,30 +35,37 @@
 <script setup>
 import { ref, computed, onMounted } from 'vue'
 import { useIntersectionObserver } from '@vueuse/core'
+import { withBase } from 'vitepress'
 
+import { resources } from './annualReport2026.js'
 import image1 from './image1.png?url'
 import image2 from './image2.png?url'
 import image3 from './image3.png?url'
 
+const pinnedProject = {
+  title: "Global Public Electric Vehicle Charging Infrastructure Annual Report",
+  images: resources.map(resource => resource.cover).filter(Boolean),
+  link: withBase('/project/annual-reports.html')
+};
 
 const imageProjects = [
   {
     title: "A Spatial Planning Perspective on the Global Deployment of Public Electric Vehicle Charging Stations",
-    image: image1,
+    images: [image1],
     link: "https://globalevdata.github.io/GlobalCharger/",
     paper: "",
     code: ""
   },
   {
      title: "Improved Equity of U.S. Public Electric Vehicle Charger System with Geospatial Disparities",
-     image: image2,
+     images: [image2],
      link: "https://globalevdata.github.io/USCharger/",
      paper: "",
      code: ""
    },
    {
      title: "Bus network structure shapes electrification costs and emissions across 224 Chinese cities",
-     image: image3,
+     images: [image3],
      link: "https://globalevdata.github.io/ChinaEBus/",
      paper: "",
      code: ""
@@ -72,7 +82,7 @@ const currentImagePage = ref(1);
 const imageItemsPerPage = ref(6); // Show all projects by default
 
 const filteredImageProjects = computed(() => {
-  return imageProjects.filter(project =>
+  return [pinnedProject, ...imageProjects].filter(project =>
     project.title.toLowerCase().includes(searchQuery.value.toLowerCase())
   );
 });
@@ -114,12 +124,6 @@ const handleMouseLeave = (event) => {
   card.style.setProperty('--mouse-y', '50%');
 };
 
-// New method for navigation
-const goToLink = (link) => {
-  if (link) {
-    window.open(link, '_blank');
-  }
-};
 </script>
 
 <style scoped>
@@ -206,6 +210,8 @@ const goToLink = (link) => {
 }
 
 .project-image-container {
+  display: flex;
+  gap: 5px;
   position: relative;
   height: 220px;
   overflow: hidden;
@@ -213,7 +219,8 @@ const goToLink = (link) => {
 }
 
 .project-image {
-  width: 100%;
+  flex: 1;
+  min-width: 0;
   height: 100%;
   object-fit: contain;
   object-position: center;
@@ -236,7 +243,11 @@ const goToLink = (link) => {
   font-weight: 500;
 }
 
-/* The original project-link styles and element are removed */
+.project-title a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
 
 @media (max-width: 992px) {
   .projects-grid {
