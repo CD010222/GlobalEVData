@@ -24,7 +24,11 @@
         </div>
         <div class="project-content">
           <h3 class="project-title">
-            <a :href="project.link" target="_blank" rel="noopener">{{ project.title }}</a>
+            <a
+              :href="project.link"
+              :target="project.link.startsWith('/') ? undefined : '_blank'"
+              rel="noopener"
+            >{{ project.title }}</a>
           </h3>
         </div>
       </el-card>
