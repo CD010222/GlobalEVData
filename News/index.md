@@ -2,11 +2,11 @@
 
 ## [Report] [Global Public EV Charging Infrastructure Annual Report 2026](./2026-12-30-report)
 
-The Global EV Data Initiative has released its 2026 annual report in English and Chinese. The report compares public charging networks across 54 countries and regions, drawing on station locations and user reviews.
+The Global EV Data Initiative has released its 2026 annual report in English and Chinese. The report compares public charging networks across 54 countries and regions, drawing on station locations and user reviews...
 
 ## [Data] [Global Public Electric Vehicle Charging Station Data in 2025](./2026-12-30-data)
 
-The GPEVCS-2025 dataset covers more than 645,000 public EV charging station locations across 54 countries and regions, with an estimated average sampling rate of 84%.
+The GPEVCS-2025 dataset covers more than 645,000 public EV charging station locations across 54 countries and regions, with an estimated average sampling rate of 84%...
 
 ## [Conference] [Conference Oral Presentation at Hong Kong Geography Day 2026](./2026-12-14)
 
