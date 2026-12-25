@@ -15,7 +15,12 @@ import { resources } from './annualReport2026.js'
       </summary>
       <ul class="resources">
         <li v-for="resource in resources" :key="resource.label">
-          <a class="resource-link" :href="withBase(resource.href)">
+          <a
+            class="resource-link"
+            :href="withBase(resource.href)"
+            :target="resource.newTab ? '_blank' : undefined"
+            :rel="resource.newTab ? 'noopener noreferrer' : undefined"
+          >
             <img v-if="resource.cover" class="cover" :src="resource.cover" alt="" />
             <span v-else class="cover website-cover">
               Webpage for Global Public Electric Vehicle Charging Infrastructure Annual Report (2026)

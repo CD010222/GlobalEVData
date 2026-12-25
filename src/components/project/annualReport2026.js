@@ -32,6 +32,7 @@ export const resources = [
   {
     label: 'Enter the website',
     href: 'https://cd010222.github.io/Charging_Infrastructure_Annual_Report_2026/',
+    newTab: true,
     description: 'A quick introduction to the 2026 annual report and how to access the code for computing the key indicators in the report.'
   }
 ]
