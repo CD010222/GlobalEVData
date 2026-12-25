@@ -5,7 +5,7 @@ import technicalCover from './annual-report-2026-technical.png'
 const authors = 'Ruichen Ma, Dingkang Teng, Ding Chen, Xiong Yang, Tongzhou Bai*, Chengxiang Zhuge*'
 const title = 'Global Public Electric Vehicle Charging Infrastructure Annual Report 2026'
 
-// The four URLs point to the home page until the reports and project website are available.
+// The three report downloads point to the home page until the files are available.
 export const resources = [
   {
     label: 'Download English Report',
@@ -31,7 +31,7 @@ export const resources = [
   },
   {
     label: 'Enter the website',
-    href: '/',
+    href: 'https://cd010222.github.io/Charging_Infrastructure_Annual_Report_2026/',
     description: 'A quick introduction to the 2026 annual report and how to access the code for computing the key indicators in the report.'
   }
 ]
