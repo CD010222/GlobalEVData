@@ -1,6 +1,15 @@
 <script setup>
+import { onMounted } from 'vue'
 import { withBase } from 'vitepress'
 import { resources } from './annualReport2026.js'
+
+// VitePress changes the URL with pushState, which doesn't set the browser's :target.
+onMounted(() => {
+  const id = window.location.hash.slice(1)
+  if (id && resources.some(resource => resource.id === id)) {
+    document.getElementById(id)?.focus({ preventScroll: true })
+  }
+})
 </script>
 
 <template>
@@ -16,6 +25,7 @@ import { resources } from './annualReport2026.js'
       <ul class="resources">
         <li v-for="resource in resources" :key="resource.label">
           <a
+            :id="resource.id"
             class="resource-link"
             :href="withBase(resource.href)"
             :target="resource.newTab ? '_blank' : undefined"
@@ -147,7 +157,7 @@ details[open] .vpi-chevron-right {
   color: #94bdff;
 }
 
-.resource-link:is(:hover, :focus-visible) .cover {
+.resource-link:is(:target, :focus, :hover) .cover {
   outline: 2px solid var(--vp-c-brand-1);
 }
 

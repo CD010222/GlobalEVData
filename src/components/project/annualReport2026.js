@@ -8,6 +8,7 @@ const title = 'Global Public Electric Vehicle Charging Infrastructure Annual Rep
 // The three report downloads point to the home page until the files are available.
 export const resources = [
   {
+    id: 'english-2026',
     label: 'Download English Report',
     href: '/',
     cover: englishCover,
@@ -15,6 +16,7 @@ export const resources = [
     doi: 'XXX'
   },
   {
+    id: 'chinese-2026',
     label: 'Download Chinese Report',
     href: '/',
     cover: chineseCover,
@@ -23,6 +25,7 @@ export const resources = [
     doi: 'XXX'
   },
   {
+    id: 'technical-2026',
     label: 'Download Technical Report',
     href: '/',
     cover: technicalCover,
