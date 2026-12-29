@@ -41,14 +41,14 @@ import { ref, computed, onMounted } from 'vue'
 import { useIntersectionObserver } from '@vueuse/core'
 import { withBase } from 'vitepress'
 
-import { resources } from './annualReport2026.js'
+import englishCover from './annual-report-2026-en.png'
 import image1 from './image1.png?url'
 import image2 from './image2.png?url'
 import image3 from './image3.png?url'
 
 const pinnedProject = {
   title: "Global Public Electric Vehicle Charging Infrastructure Annual Report",
-  images: resources.map(resource => resource.cover).filter(Boolean),
+  images: [englishCover],
   link: withBase('/project/annual-reports.html')
 };
 

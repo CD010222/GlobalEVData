@@ -10,7 +10,7 @@ export const themeConfig = {
             text: 'Publications',
             items: [
                 { text: 'Papers', link: '/publications' },
-                { text: 'Reports', link: '/reports' },
+                { text: 'Reports', link: '/project/annual-reports' },
             ],
         },
         { text: 'News', link: '/News/' },

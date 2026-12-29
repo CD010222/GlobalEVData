@@ -4,7 +4,7 @@ date: 2025-2-25
 type: publications
 next:
   text: Reports
-  link: /reports
+  link: /project/annual-reports
 ---
 # Papers
 
