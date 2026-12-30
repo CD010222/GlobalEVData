@@ -15,13 +15,11 @@ This dataset was collected from Amap and covers urban bus services in 224 cities
 
 ### 1.2 Bus Operation Data
 
-This preprocessed dataset contains one day of trip records for 224 cities. It covers 1,740,641 trips on 71,863 bus routes for Monday, 20 January 2025.
-The dataset integrates multiple data sources, including route and stop information, actual timetables, and operating speeds. It also derives other key information, such as vehicle schedules and energy consumption estimates that account for traffic conditions.
+This preprocessed dataset represents bus operations on a weekday in January 2025, covering approximately 1.7 million trips across more than 70,000 bus routes in 224 Chinese cities. The dataset integrates route and stop data, timetable information, and estimated trip durations. Missing timetable and trip duration data were supplemented through estimation. Additional information, including vehicle schedules and energy consumption estimates, was derived from these data.
 
 ### 1.3 Road Network Data
 
 This dataset contains the road networks within the bus service area in 224 cities. It is provided in shapefile format and organized as an edge-node topology. The data were obtained from OpenStreetMap, from which we retained the major roads accessible to bus operations. To ensure network connectivity, the original OSM road geometries were first buffered and then converted to centerlines. The network was further split at bus stop locations so that stops were also represented as nodes.
-
 
 ## 2. Sample Data Download
 
@@ -56,6 +54,6 @@ Below are sample files from a single city:
     import SampleDataURL2 from '../../data/ChinaEBus/vs_parking_nodeid.csv?url';
     import SampleDataURL3 from '../../data/ChinaEBus/road_network.zip?url';
 </script>
+
 <style scoped>
 </style>
-    

@@ -40,8 +40,8 @@ onMounted(() => {
           <template v-if="resource.citation">
             <p>[Suggested citation]</p>
             <p class="description">
-              <span :lang="resource.lang">{{ resource.citation }}</span> <em>Research Gate.</em>
-              2026. <mark>DOI: {{ resource.doi }}</mark>
+              <span :lang="resource.lang">{{ resource.citation }}</span> <em>ResearchGate.</em>
+              2026. <span class="doi">DOI: {{ resource.doi }}</span>
             </p>
           </template>
           <p v-else class="description website-description">{{ resource.description }}</p>
@@ -169,9 +169,7 @@ details[open] .vpi-chevron-right {
   margin-top: calc(16px + 1.5em);
 }
 
-mark {
-  background: #ffed69;
-  color: #232323;
+.doi {
   white-space: nowrap;
 }
 
