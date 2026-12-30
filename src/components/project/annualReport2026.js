@@ -22,7 +22,9 @@ export const resources = [
     newTab: true,
     cover: chineseCover,
     lang: 'zh',
-    citation: '马瑞晨，滕定康，陈鼎，杨雄，白同舟，诸葛承祥. 全球电动汽车公共充电基础设施年度报告2026.',
+    authors: '马瑞晨，滕定康，陈鼎，杨雄',
+    correspondingAuthors: ['白同舟', '诸葛承祥'],
+    citation: '全球电动汽车公共充电基础设施年度报告2026.',
     doi: '10.13140/RG.2.2.32754.95687'
   },
   {

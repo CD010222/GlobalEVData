@@ -40,7 +40,12 @@ onMounted(() => {
           <template v-if="resource.citation">
             <p>[Suggested citation]</p>
             <p class="description">
-              <span :lang="resource.lang">{{ resource.citation }}</span> <em>ResearchGate.</em>
+              <span :lang="resource.lang">
+                <template v-if="resource.correspondingAuthors">
+                  {{ resource.authors }}<template v-for="author in resource.correspondingAuthors" :key="author">，<span class="author">{{ author }}<sup>*</sup></span></template>.
+                </template>
+                {{ resource.citation }}
+              </span> <em>ResearchGate.</em>
               2026. <span class="doi">DOI: {{ resource.doi }}</span>
             </p>
           </template>
@@ -169,8 +174,15 @@ details[open] .vpi-chevron-right {
   margin-top: calc(16px + 1.5em);
 }
 
+.author,
 .doi {
   white-space: nowrap;
+}
+
+.author sup {
+  font-size: 0.75em;
+  line-height: 0;
+  vertical-align: super;
 }
 
 @media (max-width: 640px) {
