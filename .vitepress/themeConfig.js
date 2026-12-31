@@ -4,7 +4,7 @@ export const themeConfig = {
         { text: 'Home', link: '/' },
         // { text: 'About', link: '/about' },
         // { text: 'Map', link: '/map' },
-        { text: 'Project', link: '/project/' },
+        { text: 'Projects', link: '/project/' },
         { text: 'Data', link: '/datasets/' },
         {
             text: 'Publications',
@@ -44,7 +44,7 @@ sidebar: {
           items: [
             { text: 'Overview', link: '/datasets/' },
             {
-              text: 'EV Charger Data',
+              text: 'EV Charging Station Data',
               collapsed: false,
               items: [
                 { text: '2025 EVCS Data', link: '/datasets/ev-charger/2025' },

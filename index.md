@@ -20,8 +20,8 @@ features:
 
   
 
-  - title: "Project"
-    details: A set of featured project that use the EV datasets as Key inputs
+  - title: "Projects"
+    details: Featured projects that use EV datasets as key inputs.
     link: /project/
     icon: 📁
 
